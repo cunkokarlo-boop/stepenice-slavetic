@@ -1,0 +1,405 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<title>Stepenice Mitok Slavetić</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Raspored: jedan stupac; gore popis koraka Karlovim riječima, ispod tri crteža (3D skica, tlocrt, pogled sa strane) koji rastu korak po korak. */
+:root{
+  --bg:#eef0f1; --paper:#ffffff; --ink:#1d2327; --muted:#5d676d; --line:#cfd5d8; --red:#c8102e; --wall:#2f373c;
+  --slab:#d9dee0; --hole:#fff4d6; --ghost:#9aa5aa; --krak:#f0cf8e; --podest:#b9d3b1;
+  --f-head:"Barlow Condensed","Arial Narrow",Arial,sans-serif; --f-body:"Barlow",system-ui,Arial,sans-serif; --f-num:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#15191b; --paper:#1f2528; --ink:#e9edee; --muted:#9aa5aa; --line:#3a4348; --red:#ff4d63; --wall:#d5dbde;
+  --slab:#3a4348; --hole:#4a4226; --ghost:#6c777c; --krak:#7a6230; --podest:#3d6145; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#15191b; --paper:#1f2528; --ink:#e9edee; --muted:#9aa5aa; --line:#3a4348; --red:#ff4d63; --wall:#d5dbde;
+  --slab:#3a4348; --hole:#4a4226; --ghost:#6c777c; --krak:#7a6230; --podest:#3d6145; color-scheme:dark }
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.4;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 28px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+h1{font-family:var(--f-head);font-size:28px;line-height:1.05;margin:0;font-weight:700}
+h1 b{color:var(--red)}
+h2{font-family:var(--f-head);font-size:19px;margin:0 0 6px;font-weight:700}
+p{margin:0}
+.hint{color:var(--muted);font-size:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:12px}
+ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+ol li{font-size:16px}
+ol b{font-family:var(--f-num);font-weight:500}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:"JetBrains Mono",Consolas,monospace}
+.v1-btns{display:flex;gap:6px;flex-wrap:wrap}
+.v1-btns button{font:600 15px var(--f-body);min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);cursor:pointer}
+.v1-btns button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.v1-mj{margin:8px 0 0;padding-left:18px;font-size:15px}
+.v1-mj b{font-family:var(--f-num);font-weight:500}
+.ink-box{position:relative}
+.ink{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.crta .ink{pointer-events:auto;touch-action:none;outline:2px dashed var(--red);outline-offset:2px;cursor:crosshair}
+.crta #crtaj{position:sticky;top:0;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.crta #crtaj > .hint, .crta #crtaj > h2{display:none}
+.ink-bar{position:static}
+.ink-send{border-color:var(--red)!important;color:var(--red)!important}
+#v1 canvas{display:block;width:100%!important;height:100%!important;touch-action:none;position:absolute;inset:0;z-index:0}
+/* Komadar 3D (redak 55): kontrole kao sloj preko 3D platna, cijeli zaslon, pomoć */
+.stage{position:relative;width:100%;height:clamp(440px,72svh,660px);border-radius:6px;overflow:hidden;background:var(--slab);touch-action:none}
+.stage.full{position:fixed!important;inset:0;width:100vw;height:100vh;height:100dvh;z-index:1000;border-radius:0}
+body.fsl{overflow:hidden}
+.st-lbl{position:absolute;z-index:2;left:calc(8px + env(safe-area-inset-left,0px));top:calc(8px + env(safe-area-inset-top,0px));max-width:calc(100% - 132px);background:rgba(255,255,255,.92);color:#1d2327;font:600 16px var(--f-body);padding:8px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.st-top{position:absolute;z-index:2;right:calc(8px + env(safe-area-inset-right,0px));top:calc(8px + env(safe-area-inset-top,0px));display:flex;gap:8px}
+.st-ic{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#1d2327;font:700 22px/1 var(--f-body);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.st-bar{position:absolute;z-index:2;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.st-bar button,.st-pop button{font:600 16px var(--f-body);min-height:48px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#1d2327;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.st-bar button[aria-pressed="true"],.st-bar button[aria-expanded="true"],.st-pop button[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.st-pop{position:absolute;z-index:3;left:8px;right:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;background:rgba(255,255,255,.95);border-radius:14px;padding:8px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.st-pop[hidden]{display:none!important}
+.st-pop p{width:100%;margin:0;text-align:center;font:600 15px var(--f-body);color:#1d2327}
+.dlg{position:fixed;inset:0;z-index:1100;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px}.dlg.on{display:flex}
+.dlg .in{background:var(--paper);color:var(--ink);border-radius:12px;max-width:520px;width:100%;padding:16px;display:grid;gap:10px;max-height:90svh;overflow:auto;font-size:16px}
+.dlg ol{margin:0;padding-left:22px;display:grid;gap:8px}.dlg button{justify-self:end;font:600 16px var(--f-body);min-height:48px;padding:10px 18px;border-radius:999px;border:0;background:var(--red);color:#fff}
+</style>
+
+<style>
+.inv{width:100%;border-collapse:collapse;font-size:16px;margin-top:6px}
+.inv td{padding:8px 4px;border-bottom:1px solid var(--line)}
+.inv td:last-child{text-align:right;font-family:var(--f-num);font-weight:500;font-size:18px}
+.inv tr.sub td{font-size:14px;color:var(--muted);border-bottom:0;padding-top:14px;text-align:left!important;font-family:var(--f-body)!important;font-weight:400}
+#cj td,#cjall td,#cjall th{text-align:right;white-space:nowrap;font-size:14px;padding:6px 3px;border-bottom:1px solid var(--line)} #cj td:first-child,#cjall td:first-child,#cjall th:first-child{text-align:left;white-space:normal} #cj td.sel,#cjall tr.sel td{background:var(--red);color:#fff;font-weight:600}
+.st-bar button[hidden]{display:none!important}
+</style>
+<div class="wrap">
+  <header>
+    <h1>Stepenice <b>Mitok</b> Slavetić</h1>
+    <p class="hint">Crni mat čelik, gazišta hrast. Sve se bira na samoj 3D slici; mjere i cijena su ispod.</p>
+  </header>
+  <div id="v1" class="stage">
+    <div class="st-lbl" id="v1lbl" aria-live="polite"></div>
+    <div class="st-top"><button type="button" class="st-ic" id="v1help" aria-label="Pomoć">?</button><button type="button" class="st-ic" id="v1fs" aria-pressed="false" aria-label="Prikaži 3D preko cijelog zaslona" title="Cijeli zaslon">⛶</button></div>
+    <div class="st-pop" id="v1pop" role="group" hidden></div>
+    <div class="st-bar" id="v1bar" role="group" aria-label="Izbor u 3D prikazu">
+      <button type="button" data-m="krak" aria-expanded="false">Varijanta ▾</button><button type="button" data-m="ks" aria-expanded="false">Konstrukcija ▾</button><button type="button" data-m="og" aria-expanded="false">Ograda ▾</button><button type="button" data-t="rh" aria-pressed="true" hidden>Rukohvat</button><button type="button" data-t="dd" aria-pressed="true" hidden>Donji dio</button><button type="button" data-m="pogled" aria-expanded="false">Pogled ▾</button><button type="button" data-m="prikazi" aria-expanded="false">Prikaži ▾</button>
+    </div>
+  </div>
+  <div class="dlg" id="v1dlg" role="dialog" aria-modal="true" aria-label="Pomoć za 3D"><div class="in"><b>Kako koristiti 3D</b><ol>
+    <li><b>Okretanje:</b> povuci jednim prstom po slici (mišem: drži lijevu tipku i povuci).</li>
+    <li><b>Približi ili udalji:</b> dva prsta raširi ili skupi (mišem: kotačić).</li>
+    <li><b>Varijanta, Konstrukcija, Ograda:</b> pritisni gumb na dnu slike, pa izaberi. Model i cijena ispod se odmah promijene.</li>
+    <li><b>Rukohvat</b> i <b>Donji dio</b> (vide se kad je ograda odabrana): uključi ili isključi hrastov rukohvat i ogradu na donjem dijelu stuba (crveno = uključeno).</li>
+    <li><b>Pogled:</b> 3D, Sprijeda ili Odozgo vraća sliku u uredan položaj, cijelo stubište u kadru.</li>
+    <li><b>Prikaži:</b> uključi ili sakrij ploču kata, stropove i podest 1 m.</li>
+    <li><b>Cijeli zaslon:</b> ⛶ gore desno, ✕ ili Esc za natrag. Na mobitelu je dovoljno okrenuti ga položeno.</li>
+  </ol><button type="button" id="v1dok">U redu</button></div></div>
+  <section class="card">
+    <h2>Mjere</h2>
+    <table class="inv" id="v1mj"></table>
+  </section>
+  <section class="card">
+    <h2>Cijena</h2>
+    <p class="hint">Za ono što je odabrano na 3D slici. Stepenice su jedna cijena: glavno stubište i stube prema gornjoj razini D zajedno.</p>
+    <table class="inv" id="cjsel"></table>
+    <p style="margin:14px 0 6px"><b>Sve varijante i konstrukcije</b> za odabranu ogradu</p>
+    <div style="overflow-x:auto">
+    <table id="cj" style="width:100%;border-collapse:collapse;font-size:15px">
+      <thead><tr style="border-bottom:2px solid var(--line)"><th style="text-align:left;padding:6px 4px"></th><th style="text-align:right;padding:6px 4px">Dvije bočnice</th><th style="text-align:right;padding:6px 4px">Središnji nosač</th><th style="text-align:right;padding:6px 4px">Cik-cak</th></tr></thead>
+      <tbody style="font-family:var(--f-num)"></tbody></table></div>
+    <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Popis svih 117 kombinacija</summary><div style="overflow-x:auto"><table id="cjall" style="width:100%;border-collapse:collapse;font-size:13px;margin-top:6px"></table></div></details>
+    <p class="hint" style="margin-top:8px">Cijene su bez PDV-a. Uključeno: izrada, crni mat plastifikacija, hrastova gazišta i podesti, ograda prema odabiru, montaža i prijevoz. Podest 1 m iznad stubišta nije u cijeni. Ograda na donjem dijelu stuba je u cijeni, ali na 3D slici nije nacrtana. Donji dio: kod varijante 1 (podest na 41 cm) ograda nije potrebna, kod varijante 3 i 2 preporučuje se.</p>
+  </section>
+</div>
+<script>
+/* Cijene bez PDV-a (usuglašeno s Geminijem 12. 12.): stepenice skupno (glavne + stube prema D), ograde, rukohvat, donji dio */
+(function(){
+var VN={h:"Varijanta 3",b:"Varijanta 1",g:"Varijanta 2"}, KN={A:"Dvije bočnice",B:"Središnji nosač",C:"Cik-cak"}, GN={0:"Bez ograde",1:"Okomite lamele",2:"Geometrijska",3:"Viseće šipke"};
+var ST={h:{A:6175,B:6130,C:6540},b:{A:5925,B:5890,C:6230},g:{A:6835,B:6800,C:7070}};
+var OG={h:{1:2775,2:4259,3:3045},b:{1:2784,2:4303,3:3057},g:{1:2763,2:4197,3:3015}};
+var RH={h:{1:860,2:1152,3:860},b:{1:860,2:1164,3:860},g:{1:860,2:1134,3:860}};
+var DD={h:{1:580,2:910,3:625},b:{1:470,2:745,3:505},g:{1:705,2:1115,3:760}};
+var DRH={h:167,b:138,g:201};
+var S={o:"h",k:"A",g:"0",d:"1",r:"1"}; /* stanje iz 3D (cjUpd) */
+function eu(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €"; }
+function parts(o,k,g,d,r){ var p=[["Stepenice (sve)",ST[o][k]]]; if(g!=="0"){ p.push(["Ograda: "+GN[g],OG[o][g]]); if(d==="1") p.push(["Ograda na donjem dijelu stuba",DD[o][g]]); if(r==="1") p.push(["Hrastov rukohvat",RH[o][g]+(d==="1"?DRH[o]:0)]); } return p; }
+function tot(o,k,g,d,r){ return parts(o,k,g,d,r).reduce(function(s,x){return s+x[1];},0); }
+var ORD=["h","b","g"], KO=["A","B","C"];
+function draw(){
+  var p=parts(S.o,S.k,S.g,S.d,S.r), h="<tr class=sub><td colspan=2>"+VN[S.o]+", "+KN[S.k].toLowerCase()+", "+GN[S.g].toLowerCase()+"</td></tr>";
+  p.forEach(function(x){ h+="<tr><td>"+x[0]+"</td><td>"+eu(x[1])+"</td></tr>"; });
+  h+="<tr><td><b>Ukupno, bez PDV-a</b></td><td style=\"color:var(--red)\">"+eu(tot(S.o,S.k,S.g,S.d,S.r))+"</td></tr>";
+  document.getElementById("cjsel").innerHTML=h;
+  var b=""; ORD.forEach(function(o){ b+="<tr><td style=\"font-family:var(--f-body)\">"+VN[o]+"</td>"; KO.forEach(function(k){ b+="<td class=\""+(o===S.o&&k===S.k?"sel":"")+"\">"+eu(tot(o,k,S.g,S.d,S.r))+"</td>"; }); b+="</tr>"; });
+  document.querySelector("#cj tbody").innerHTML=b;
+  var a="<tr><th>Varijanta, konstrukcija</th><th>Ograda</th><th>Donji dio</th><th>Rukohvat</th><th>Ukupno</th></tr>";
+  ORD.forEach(function(o){ KO.forEach(function(k){ ["0","1","2","3"].forEach(function(g){ (g==="0"?[["0","0"]]:[["1","1"],["1","0"],["0","1"],["0","0"]]).forEach(function(q){
+    var sel=o===S.o&&k===S.k&&g===S.g&&(g==="0"||(q[0]===S.d&&q[1]===S.r));
+    a+="<tr class=\""+(sel?"sel":"")+"\"><td>"+VN[o].replace("Varijanta","Var.")+", "+KN[k].toLowerCase()+"</td><td>"+GN[g]+"</td><td>"+(g==="0"?"–":q[0]==="1"?"da":"ne")+"</td><td>"+(g==="0"?"–":q[1]==="1"?"da":"ne")+"</td><td>"+eu(tot(o,k,g,q[0],q[1]))+"</td></tr>"; }); }); }); });
+  document.getElementById("cjall").innerHTML=a;
+}
+window.cjUpd=function(o,k,g,d,r){ S.o=o; S.k=k; S.g=g; S.d=d; S.r=r; if(document.getElementById("cjsel")) draw(); };
+draw();
+})();
+window.zavPts=function(x0,pw,w){
+  var C=[x0,w], A=[x0+pw,w], B=[x0+pw,0], D=[x0,0];
+  function hit(deg){ var a=deg*Math.PI/180, c=Math.cos(a), sn=Math.sin(a), t=Math.min(pw/c,w/sn); return [x0+c*t, w-sn*t]; }
+  function sp(q){ return q[0]>=x0+pw-1e-6 ? (w-q[1]) : w+(x0+pw-q[0]); } /* položaj po rubu od A preko B do D */
+  var P=[A,hit(30),hit(60),D], out=[];
+  for(var i=0;i<3;i++){ var a=P[i], b=P[i+1], poly=[C,a]; if(sp(a)<w-1e-6 && sp(b)>w+1e-6) poly.push(B); poly.push(b); out.push(poly); }
+  return out;
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+/* VARIJANTA 1: 3D model (mjere u cm, scena u m: X = duž otvora, Y = visina, Z = širina) */
+(function(){
+"use strict";
+var box=document.getElementById("v1"); if(!window.THREE||!box) return;
+/* redak 55: postavke prikaza (Komadar 3D: zadane vrijednosti u CFG) */
+var CFG={ zadano:{krak:"h",ks:"A",og:"0",rh:"1",dd:"1"}, autoFull:true, zrak:0.92,
+  okvir:{x0:-100,x1:520,z0:0,z1:580,y0:-100,y1:200}, /* cm: kadar koji kamera sama stane */
+  pogled:{ "3d":[5.4,2.9,3.8], "sprijeda":[0,0.12,-1], "odozgo":[0,1,0.02] },
+  meni:{ krak:[["h","Varijanta 3"],["b","Varijanta 1"],["g","Varijanta 2"]],
+    ks:[["A","Dvije bočnice"],["B","Središnji nosač"],["C","Cik-cak"]],
+    og:[["0","Bez ograde"],["1","Okomite lamele"],["2","Geometrijska"],["3","Viseće šipke"]],
+    pogled:[["3d","3D"],["sprijeda","Sprijeda"],["odozgo","Odozgo"]],
+    prikazi:[["ploca","Ploča kata"],["strop","Stropovi"],["pm","Podest 1 m"]] },
+  kratko:{ krak:{h:"Varijanta 3",b:"Varijanta 1",g:"Varijanta 2"}, ks:{A:"dvije bočnice",B:"središnji nosač",C:"cik-cak"}, og:{"1":"okomite lamele","2":"geometrijska","3":"viseće šipke"} } };
+var STROP=[], PM1=[], LBL=[], SHOW={ploca:true,strop:true,pm:true,lbl:false}; /* investitor: oznake u modelu ugašene */
+var H=227.5, N=12, h=H/N, W=90, XP2=80, PL=20, XO=420, X0, XP, KL, G;
+var OPT={ h:{KL:180,X0:340,PW:80,N:12,nK:8,zav:0,g2:1}, a:{KL:199,X0:420,PW:90,N:12,nK:9,zav:0}, b:{KL:180,X0:340,PW:80,N:11,nK:8,zav:0}, c:{KL:119,X0:340,PW:80,N:10,nK:6,zav:3,noG:1}, g:{KL:175,X0:340,PW:80,N:12,nK:7,zav:3}, f:{KL:119,X0:340,PW:80,N:11,nK:6,zav:3}, e:{KL:199,X0:340,PW:80,N:13,nK:8,zav:3} }, PW, nK, ZV, BS;
+var cs=getComputedStyle(document.documentElement);
+function col(v,d){ var c=(cs.getPropertyValue(v)||"").trim(); try{ return new THREE.Color(c||d);}catch(e){ return new THREE.Color(d);} }
+var renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2)); box.appendChild(renderer.domElement);
+var scene=new THREE.Scene(); scene.background=col("--slab","#d9dee0");
+var cam=new THREE.PerspectiveCamera(38,1,0.05,100);
+var ctl=new THREE.OrbitControls(cam,renderer.domElement); ctl.enableDamping=true; ctl.target.set(3.0,1.0,0.3);
+scene.add(new THREE.HemisphereLight(0xffffff,0x80868a,0.8));
+var sun=new THREE.DirectionalLight(0xffffff,0.65); sun.position.set(-2,6,-4); scene.add(sun);
+function mat(c,o){ var m=new THREE.MeshStandardMaterial({color:c,roughness:0.85,metalness:0.05}); if(o!=null){m.transparent=true;m.opacity=o;m.depthWrite=false;} return m; }
+var M={ tread:mat(0xd9a441), steel:mat(0x4a5358), podest:mat(0x7fae74), floor:mat(0xbfb9ae), slab:mat(0xb4babd) }; /* redak 54: prvi kat pun, ne proziran (prostorija) */
+var edge=new THREE.LineBasicMaterial({color:0x1d2327});
+/* kvadar zadan u cm: x0..x1, z0..z1 (visina), y0..y1 (širina) */
+var grp=null, tgt=null;
+function kv(x0,x1,z0,z1,y0,y1,m,noEdge){
+  var g=new THREE.BoxGeometry((x1-x0)/100,(z1-z0)/100,(y1-y0)/100), o=new THREE.Mesh(g,m);
+  o.position.set((x0+x1)/200,(z0+z1)/200,(y0+y1)/200); (tgt||scene).add(o);
+  if(!noEdge){ var e=new THREE.LineSegments(new THREE.EdgesGeometry(g),edge); o.add(e); } /* redak 55: rub je dijete kvadra, skriva se s njim */
+  return o;
+}
+function lab(t,x,z,y,c){ var cv=document.createElement("canvas"),k=cv.getContext("2d"); cv.width=256; cv.height=64;
+  k.font="600 34px Consolas,monospace"; k.textAlign="center"; k.textBaseline="middle"; k.lineWidth=7; k.strokeStyle="#fff"; k.strokeText(t,128,32); k.fillStyle=c||"#c8102e"; k.fillText(t,128,32);
+  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),depthTest:false})); sp.scale.set(1.2,0.3,1); sp.position.set(x/100,z/100,y/100); sp.visible=SHOW.lbl; LBL.push(sp); (tgt||scene).add(sp); return sp; }
+function f1(v){ return String(Math.round(v*10)/10).replace(".",","); }
+/* pod */
+var fl=new THREE.Mesh(new THREE.PlaneGeometry(8,5),M.floor); fl.rotation.x=-Math.PI/2; fl.position.set(2.6,0,0.45); scene.add(fl);
+/* ploča s otvorom 420 x 90 (rubovi ploče nisu zadani: 100 cm oko otvora) */
+var slab=[], E=100, XE=600;
+slab.push(kv(-E,XO,H-PL,H,-E,0,M.slab,true), kv(-E,XO,H-PL,H,W,W+E,M.slab,true),
+          kv(-E,0,H-PL,H,0,W,M.slab,true));
+var hole=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(XO/100,PL/100,W/100)),new THREE.LineBasicMaterial({color:0xc8102e}));
+hole.position.set(XO/200,(H-PL/2)/100,W/200); scene.add(hole); slab.push(hole);
+lab("otvor 420 × 90",XO/2,H+45,-60);
+/* zid gore: 199 od početka stubišta (510) prema podestu; debljina 15 i visina 150 samo za izgled */
+var wallM=mat(0x8d969b,0.55); kv(221,420,0,H+337,-15,0,wallM); lab("zid 199",320,H+357,-8,"#1d2327"); /* redak 33: zidovi do stropa D +564,5 */
+/* korak 21: zid na kraju otvora gore, poprijeko na 420 (pretpostavka; debljina 15, visina 150 samo za izgled) */
+kv(420,435,0,H+337,-15,W,wallM); lab("zid na kraju",470,H+357,W/2,"#1d2327");
+/* redak 23: isto takav zid na suprotnom kraju otvora, na 0 (pretpostavka) */
+kv(-15,0,0,H+337,-15,W,wallM); lab("zid na kraju",-40,H+357,W/2,"#1d2327");
+/* redak 25: orijentacija A/B/C/D */
+var pdM=mat(0x9fbf95,0.6); kv(80,420,H+87,H+107,W,W+100,pdM); kv(0,80,H+87,H+107,W,W+100,pdM); lab("pod D +334,5",210,H+127,W+50,"#1d2327"); /* redak 27, 28: ploča 20; redak 52: do 420 */
+PM1.push(kv(320,420,H+87,H+107,0,W,pdM), lab("podest 1 m",370,H+127,W/2,"#1d2327")); /* redak 53 */
+/* redak 28: stube C->D, x 0-80, y 0-135, 6 x 17,8 (PRETPOSTAVKA) */
+/* redak 41: stube kat → D crtaju se u build() (stD), u odabranom uzorku */ lab("kat → D 6 × 17,8",40,H+150,60);
+/* redak 30: strop kata D na +564,5 */
+STROP.push(kv(0,420,H+337,H+352,W,W+100,mat(0xa9b0b4,0.3))); STROP.push(lab("strop D +564,5",200,H+375,W+50,"#1d2327"));
+STROP.push(kv(-15,340,H+337,H+352,-15,W,mat(0xa9b0b4,0.3))); /* redak 32: strop D iznad cijelog stubišta osim početka 340-420 */
+STROP.push(kv(-15,435,457.5,472.5,-95,-15,mat(0xc8102e,0.18))); STROP.push(lab("strop C +457,5",200,487.5,-55)); /* redak 35 */
+lab("A",-70,H+20,W/2); lab("B",500,H+20,W/2); lab("C",200,H+20,-70); lab("D",200,H+20,215);
+/* redak 24: strop na vrhu zidova, 230 iznad gornjeg poda (pretpostavka), skriva se s pločom */
+STROP.push(kv(340,435,H+230,H+245,-15,W,mat(0xa9b0b4,0.3))); STROP.push(lab("strop +457,5",388,H+275,W/2,"#1d2327"));
+/* stepenice: grade se ponovno za odabranu mogućnost */
+/* redak 40: konstrukcija, crni mat čelik + hrast (uzorci 1, 2, 3; profili su prijedlog) */
+var KS=CFG.zadano.ks, CUR=CFG.zadano.krak; /* redak 41: „Osnovno” izbačeno, zadan uzorak 1 */
+var STL=new THREE.MeshStandardMaterial({color:0x0b0b0c,roughness:0.8,metalness:0.25});
+var WOOD=(function(){ var c=document.createElement("canvas"); c.width=512; c.height=128; var k=c.getContext("2d");
+  k.fillStyle="#b9844f"; k.fillRect(0,0,512,128);
+  for(var i=0;i<46;i++){ var y=Math.random()*128, a=2+Math.random()*5, f=0.006+Math.random()*0.01, p=Math.random()*6;
+    k.strokeStyle="rgba("+(90+Math.random()*40|0)+","+(55+Math.random()*25|0)+",25,"+(0.12+Math.random()*0.25)+")"; k.lineWidth=0.6+Math.random()*1.8;
+    k.beginPath(); for(var x=0;x<=512;x+=8){ var yy=y+Math.sin(x*f+p)*a; if(x) k.lineTo(x,yy); else k.moveTo(x,yy);} k.stroke(); }
+  var t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; return new THREE.MeshStandardMaterial({color:0xffffff,map:t,roughness:0.6,metalness:0}); })();
+/* blok dolje (stuba pod 90° ili donji podest): osnovno = puni kvadar; uzorci = hrast 4 cm odozgo, čelični okvir i noge (3: zatvoreni čelik) */
+/* redak 41: donji dio u istom uzorku kao krak. 1: dvije bočnice 25 × 1,2 uz bokove + noge; 2: jedan središnji stup 10 × 10 i konzola, drvo „lebdi”; 3: zupčaste bočnice (lim 1 cm) s oba boka, otvoreno */
+function low(x0,x1,y0,y1,top,m){
+  var tw=KS==="B"?5:4, zb=top-tw;
+  kv(x0,x1,zb,top,y0,y1,WOOD);
+  if(KS==="A"){ var z0=Math.max(0,zb-25); kv(x0,x0+1.2,z0,zb,y0,y1,STL); kv(x1-1.2,x1,z0,zb,y0,y1,STL);
+    if(z0>0.5) [[x0,y0],[x1-6,y0],[x0,y1-6],[x1-6,y1-6]].forEach(function(q){ kv(q[0],q[0]+6,0,z0,q[1],q[1]+6,STL); }); }
+  else if(KS==="B"){ var cx=(x0+x1)/2, cy=(y0+y1)/2; kv(x0+10,x1-10,zb-1,zb,y0+6,y1-6,STL); kv(cx-5,cx+5,0,zb-1,cy-5,cy+5,STL); }
+  else { kv(x0,x0+1,0,zb,y0,y1,STL); kv(x1-1,x1,0,zb,y0,y1,STL); }
+}
+/* redak 41: stube kat → D u istom uzorku (6 × 17,8, 5 gazišta po 27, od y −45 do 90, x 0–80) */
+function stD(){
+  var n=6, hh=107/6, g=27, ya=-45, xb0=0, xb1=80, tw=KS==="B"?5:4;
+  for(var si=1;si<n;si++){ var y0=ya+(si-1)*g, y1=ya+si*g, t=H+si*hh;
+    kv(xb0+(KS==="A"?1.2:0),xb1-(KS==="A"?1.2:0),t-tw,t,y0,y1+3,WOOD);
+    if(KS==="B"){ kv(10,70,t-tw-1,t-tw,y0+2,y1-4,STL); kv(36,44,t-tw-14,t-tw-1,y0+g/2-4,y0+g/2+4,STL); } }
+  var dy=90-ya, dz=107, L2=Math.sqrt(dy*dy+dz*dz), phi=-Math.atan2(dz,dy);
+  function kosaD(x,th,hg,zo){ var gm=new THREE.BoxGeometry(th/100,hg/100,L2/100+0.1), m=new THREE.Mesh(gm,STL);
+    m.position.set(x/100,(H+H+dz)/200+zo/100,(ya+90)/200); m.rotation.x=phi; grp.add(m); }
+  if(KS==="A"){ kosaD(0.6,1.2,25,-8); kosaD(79.4,1.2,25,-8); }
+  else if(KS==="B"){ kosaD(40,10,20,-31); }
+  else { [0,79].forEach(function(x){ var sh=new THREE.Shape(); sh.moveTo(ya/100,(H-4)/100);
+      for(var si=1;si<n;si++){ var y0=ya+(si-1)*g, y1=ya+si*g, zt=H+si*hh-4; sh.lineTo(y0/100,zt/100); sh.lineTo(y1/100,zt/100); }
+      sh.lineTo(90/100,(H+dz-24)/100); sh.lineTo(90/100,(H+dz-50)/100); sh.lineTo(ya/100,(H-30)/100); sh.closePath();
+      var m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:0.01,bevelEnabled:false}),STL); m.rotation.y=-Math.PI/2; m.position.x=(x+1)/100; grp.add(m); }); }
+}
+/* redak 45: ograda prema Karlovim slikama. OG 1 = okomite lamele do stropa, 2 = okvir + geometrijska ispuna + hrast rukohvat (100), 3 = viseće šipke sa stropa, 0 = bez */
+var OG=CFG.zadano.og, RH=CFG.zadano.rh, DDO=CFG.zadano.dd; /* redak 50: hrastov rukohvat na svim ogradama visokim 100, kao varijanta */
+function bar(a,b,tw,th,m){ var A=new THREE.Vector3(a[0]/100,a[2]/100,a[1]/100), B=new THREE.Vector3(b[0]/100,b[2]/100,b[1]/100), d=B.clone().sub(A), L=d.length();
+  var o=new THREE.Mesh(new THREE.BoxGeometry(L,th/100,tw/100),m); o.position.copy(A.clone().add(B).multiplyScalar(0.5)); o.quaternion.setFromUnitVectors(new THREE.Vector3(1,0,0),d.normalize()); grp.add(o); return o; }
+function bar2(a,b,wIn,wN,m,nrm){ var A=new THREE.Vector3(a[0]/100,a[2]/100,a[1]/100), B=new THREE.Vector3(b[0]/100,b[2]/100,b[1]/100), xd=B.clone().sub(A), L=xd.length(); xd.normalize();
+  var zd=nrm.clone().sub(xd.clone().multiplyScalar(nrm.dot(xd))).normalize(), yd=new THREE.Vector3().crossVectors(zd,xd);
+  var o=new THREE.Mesh(new THREE.BoxGeometry(L,wIn/100,wN/100),m); o.position.copy(A.clone().add(B).multiplyScalar(0.5)); o.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xd,yd,zd)); grp.add(o); return o; }
+var OGN={l:0};
+function ogr(){
+  OGN.l=0; if(OG==="0") return;
+  var sd=7, rnd=function(){ sd=(sd*16807)%2147483647; return sd/2147483647; };
+  var S=[[[X0,W,(BS+1)*h],[XP,W,H],314.5],[[XP2,W,H],[XP,W,H],314.5],[[XP,0,H],[221,0,H],564.5],[[80,W,H+107],[320,W,H+107],564.5],[[80,-45,H],[80,W,H+107],564.5],[[320,0,H+107],[320,W,H+107],564.5]];
+  S.forEach(function(sg,si){ var a=sg[0], b=sg[1], top=sg[2], dx=b[0]-a[0], dy=b[1]-a[1], Lh=Math.sqrt(dx*dx+dy*dy); if(Lh<5) return;
+    function P(t,v){ return [a[0]+dx*t, a[1]+dy*t, a[2]+(b[2]-a[2])*t+v]; }
+    /* redak 46: ograda 1 na katu (si 1, 2, 3) prema Karlovoj slici: okvir 100, ne do stropa; prečke 40 x 20 razmak 12, stupovi s pločicom */
+    function pk(p,z0,z1,wl,wt){ kv(p[0]-(dx?wl:wt)/2,p[0]+(dx?wl:wt)/2,z0,z1,p[1]-(dy?wl:wt)/2,p[1]+(dy?wl:wt)/2,STL,true); }
+    /* redak 47: isto i na kratkim stubama kat -> D (si 4), okvir prati nagib */
+    /* redak 49: viseće šipke (3) isto kao okomite lamele: na katu i na stubama kat -> D okvir 100, šipke Ø 20 razmak 11; na kraku i dalje sa stropa */
+    if((OG==="1"||OG==="3")&&si>=1&&si<=5){ var ns=Math.max(1,Math.ceil(Lh/150)), nb=Math.max(1,Math.round(Lh/(OG==="3"?11:12)));
+      for(var j=0;j<=ns;j++){ var tq=Math.min(Math.max(j/ns,3/Lh),1-3/Lh), pp=P(tq,0); pk(pp,pp[2],pp[2]+100,6,4); pk(pp,pp[2],pp[2]+1,12,12); }
+      bar(P(0,97),P(1,97),4,6,STL); bar(P(0,8),P(1,8),4,6,STL);
+      if(RH==="1"){ var nrmR=new THREE.Vector3(-dy/Lh,0,dx/Lh); bar2(P(0,106),P(1,106),6,5,WOOD,nrmR); for(var jr=0;jr<=ns;jr++){ var pr=P(Math.min(Math.max(jr/ns,3/Lh),1-3/Lh),0); kv(pr[0]-1,pr[0]+1,pr[2]+100,pr[2]+103.5,pr[1]-1,pr[1]+1,STL,true); } }
+      for(var i2=1;i2<nb;i2++){ var pq=P(i2/nb,0); if(OG==="3") pk(pq,pq[2]+11,pq[2]+94,2,2); else pk(pq,pq[2]+11,pq[2]+94,4,2); }
+      return; }
+    if(OG==="1"||OG==="3"){ var sp=OG==="1"?14:11, n=Math.max(1,Math.round(Lh/sp));
+      for(var i=0;i<=n;i++){ var t=i/n, p=P(t,0); if(OG==="1") kv(p[0]-(dx?3:1.5),p[0]+(dx?3:1.5),p[2],top,p[1]-(dy?3:1.5),p[1]+(dy?3:1.5),STL,true);
+        else { kv(p[0]-1,p[0]+1,p[2],top,p[1]-1,p[1]+1,STL,true); kv(p[0]-3,p[0]+3,top-0.6,top,p[1]-3,p[1]+3,STL,true); } } }
+    else { /* redak 48: geometrijska ispuna poboljšana prema Karlovim slikama: plosnate lame 20 x 8 od ruba do ruba okvira, krajevi se skupljaju u iste točke, gusto; svaka nova lama ide kroz najveći preostali otvor dok nigdje nema kugle veće od 11 cm */
+      var np=Math.max(1,Math.ceil(Lh/130)), sl=(b[2]-a[2])/Lh, nrm=new THREE.Vector3(-dy/Lh,0,dx/Lh);
+      for(var j=0;j<=np;j++){ var tq=Math.min(Math.max(j/np,2/Lh),1-2/Lh), p=P(tq,0); kv(p[0]-2,p[0]+2,p[2],p[2]+100,p[1]-2,p[1]+2,STL,true); kv(p[0]-6,p[0]+6,p[2],p[2]+1,p[1]-6,p[1]+6,STL,true);
+        if(RH==="1") kv(p[0]-1,p[0]+1,p[2]+100,p[2]+103,p[1]-1,p[1]+1,STL,true); }
+      bar2(P(0,98),P(1,98),4,2,STL,nrm); bar2(P(0,12),P(1,12),4,2,STL,nrm); if(RH==="1") bar2(P(0,106),P(1,106),6,5,WOOD,nrm);
+      for(var j2=0;j2<np;j2++) ispuna(j2*Lh/np+2,(j2+1)*Lh/np-2,14,96);
+      function R(u,v){ return [u,v+sl*u]; }
+      function ds(q,A,B){ var ex=B[0]-A[0], ey=B[1]-A[1], L2=ex*ex+ey*ey, t=L2?((q[0]-A[0])*ex+(q[1]-A[1])*ey)/L2:0; t=Math.max(0,Math.min(1,t)); var fx=A[0]+ex*t-q[0], fy=A[1]+ey*t-q[1]; return Math.sqrt(fx*fx+fy*fy); }
+      function ispuna(ua,ub,va,vb){
+        var fr=[[R(ua,va),R(ub,va)],[R(ua,vb),R(ub,vb)],[R(ua,va),R(ua,vb)],[R(ub,va),R(ub,vb)]], pts=[], dd=[], nodes=[], lines=[];
+        for(var u=ua+1.5;u<ub;u+=3) for(var v=va+1.5;v<vb;v+=3){ var q=R(u,v), m=1e9; fr.forEach(function(f){ m=Math.min(m,ds(q,f[0],f[1])); }); pts.push([u,v,q]); dd.push(m); }
+        for(var it=0;it<70;it++){
+          var bi=0; for(var i=1;i<dd.length;i++) if(dd[i]>dd[bi]) bi=i; if(dd[bi]<=5.5) break;
+          var u0=pts[bi][0], v0=pts[bi][1], S=null, best=-1;
+          for(var c2=0;c2<14;c2++){ var an=(22+rnd()*136)*Math.PI/180, du=Math.cos(an), dv=Math.sin(an)-sl*Math.cos(an);
+            var s0=-1e9, s1=1e9; [[u0,du,ua,ub],[v0,dv,va,vb]].forEach(function(c){ if(Math.abs(c[1])<1e-9) return; var x=(c[2]-c[0])/c[1], y=(c[3]-c[0])/c[1]; s0=Math.max(s0,Math.min(x,y)); s1=Math.min(s1,Math.max(x,y)); });
+            var E=[[u0+du*s0,v0+dv*s0],[u0+du*s1,v0+dv*s1]], C=E.map(function(e){ var bn=null, bd=7; nodes.forEach(function(n){ var d=Math.abs(n[0]-e[0])+Math.abs(n[1]-e[1]); if(d<bd){ bd=d; bn=n; } }); return bn||e; });
+            var dup=lines.some(function(l){ return (l[0]===C[0]&&l[1]===C[1])||(l[0]===C[1]&&l[1]===C[0]); }); if(C[0]===C[1]||dup) C=E;
+            var A0=R(C[0][0],C[0][1]), B0=R(C[1][0],C[1][1]), g=0; for(var k3=0;k3<pts.length;k3+=2){ var dn=ds(pts[k3][2],A0,B0); if(dn<dd[k3]) g+=Math.min(dd[k3],12)-dn; }
+            var ag=Math.atan2(B0[1]-A0[1],B0[0]-A0[0]); if(lines.some(function(l){ var p1=R(l[0][0],l[0][1]), p2=R(l[1][0],l[1][1]), d=Math.abs(Math.atan2(p2[1]-p1[1],p2[0]-p1[0])-ag)%Math.PI; return Math.min(d,Math.PI-d)<0.17; })) g*=0.55;
+            if(g>best){ best=g; S=C; } }
+          S.forEach(function(e){ if(nodes.indexOf(e)<0) nodes.push(e); }); lines.push(S);
+          var A=R(S[0][0],S[0][1]), B=R(S[1][0],S[1][1]); for(var k2=0;k2<pts.length;k2++) dd[k2]=Math.min(dd[k2],ds(pts[k2][2],A,B));
+          bar2(P(S[0][0]/Lh,S[0][1]),P(S[1][0]/Lh,S[1][1]),2,0.8,STL,nrm); }
+        OGN.l+=lines.length; } }
+  });
+}
+function build(k){
+  CUR=k; var o=OPT[k]; KL=o.KL; X0=o.X0; PW=o.PW; XP=X0-KL; N=o.N; h=H/N; nK=o.nK; ZV=o.zav; var NG=!!o.noG; BS=ZV?ZV+(NG?0:1):(o.g2?3:2); var G2=!!o.g2; G=KL/nK;
+  if(grp){ scene.remove(grp); grp.traverse(function(c){ if(c.geometry) c.geometry.dispose(); if(c.material&&c.material.map) c.material.map.dispose(); }); }
+  grp=new THREE.Group(); scene.add(grp); tgt=grp;
+  /* 1. stuba: gazište pod 90 stupnjeva, s druge strane donjeg podesta */
+  if(G2){ low(X0,X0+PW,W,W+28,2*h,M.tread); low(X0,X0+PW,W+28,W+56,h,M.tread); }
+  else if(!NG) low(X0,X0+PW,W,W+28,h,M.tread);
+  if(ZV){ /* varijanta 2: 3 zavojne stube umjesto donjeg podesta */
+    window.zavPts(X0,PW,W).forEach(function(q,i){ var sh=new THREE.Shape(); sh.moveTo(q[0][0]/100,-q[0][1]/100);
+      for(var j=1;j<q.length;j++) sh.lineTo(q[j][0]/100,-q[j][1]/100);
+      var zt=(i+(NG?1:2))*h, ks=KS!=="0";
+      var g=new THREE.ExtrudeGeometry(sh,{depth:(ks?zt-4:zt)/100,bevelEnabled:false}), m=new THREE.Mesh(g,ks?STL:M.tread); m.rotation.x=-Math.PI/2; grp.add(m);
+      var e=new THREE.LineSegments(new THREE.EdgesGeometry(g),edge); e.rotation.x=-Math.PI/2; grp.add(e);
+      if(ks){ var g2=new THREE.ExtrudeGeometry(sh,{depth:0.04,bevelEnabled:false}), m2=new THREE.Mesh(g2,WOOD); m2.rotation.x=-Math.PI/2; m2.position.y=(zt-4)/100; grp.add(m2); } });
+  } else {
+  /* 2. stuba: donji podest */
+  low(X0,X0+PW,0,W,BS*h,M.podest); }
+  /* krak: nK gazišta po G */
+  var tt=KS==="B"?5:4;
+  for(var i=1;i<=nK;i++){ var xa=X0-i*G, xb=X0-(i-1)*G, t=BS*h+i*h;
+    if(KS==="0") kv(xa-3,xb,t-4,t,2,W-2,M.tread);
+    else { kv(xa-3,xb,t-tt,t,KS==="A"?1.2:0,KS==="A"?W-1.2:W,WOOD);
+      if(KS==="B"){ kv(xa+2,xb-4,t-tt-1,t-tt,10,W-10,STL); kv(xa+G/2-4,xa+G/2+4,t-tt-14,t-tt-1,40,50,STL); } } }
+  /* bočnice uz liniju nosa stuba: osnovno 1,5 x 25; uzorak 1: 1,2 x 25 crno; uzorak 2: cijev 20 x 10 u sredini; uzorak 3: zupčasti lim */
+  var dx=X0-XP, dz=H-(BS+1)*h, L=Math.sqrt(dx*dx+dz*dz), ang=Math.atan2(dz,dx);
+  function kosa(hg,th,y,zo,mt){ var g=new THREE.BoxGeometry(L/100+0.12,hg/100,th/100), m=new THREE.Mesh(g,mt);
+    m.position.set((X0+XP)/200,((BS+1)*h+H)/200+zo/100,y/100); m.rotation.z=-ang; grp.add(m);
+    var e=new THREE.LineSegments(new THREE.EdgesGeometry(g),edge); e.position.copy(m.position); e.rotation.copy(m.rotation); grp.add(e); }
+  if(KS==="0"){ kosa(25,1.5,0.75,-11,M.steel); kosa(25,1.5,W-0.75,-11,M.steel); }
+  else if(KS==="A"){ kosa(25,1.2,0.6,-8,STL); kosa(25,1.2,W-0.6,-8,STL); }
+  else if(KS==="B"){ kosa(20,10,45,-31,STL); }
+  else { [0,W-1].forEach(function(y){ var sh=new THREE.Shape(); sh.moveTo(X0/100,(BS*h-4)/100);
+      for(var i=1;i<=nK;i++){ var xa=X0-i*G, xb=X0-(i-1)*G, zt=(BS+i)*h-4; sh.lineTo(xb/100,zt/100); sh.lineTo(xa/100,zt/100); }
+      sh.lineTo(XP/100,(H-4)/100); sh.lineTo(XP/100,(H-30)/100); sh.lineTo(X0/100,(BS*h-30)/100); sh.closePath();
+      var m=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:0.01,bevelEnabled:false}),STL); m.position.z=y/100; grp.add(m); }); }
+  /* gornji podest od 80 do kraja kraka, na +227,5 (konstrukcija 10 cm) */
+  if(KS==="0") kv(XP2,XP,H-10,H,0,W,M.podest);
+  else { kv(XP2,XP,H-4,H,0,W,WOOD); kv(XP2,XP,H-20,H-4,0,1,STL); kv(XP2,XP,H-20,H-4,W-1,W,STL); }
+  if(!NG) lab("+"+f1(h),X0+45,h+14,W+40); lab(ZV?"3 zavojne":"+"+f1(BS*h),X0+70,BS*h+14,W/2); if(G2) lab("+"+f1(2*h),X0+45,2*h+14,W+20); lab("+227,5 / "+f1(XP-XP2),(XP+XP2)/2,H+20,W/2);
+  lab(nK+" × "+f1(G),X0-KL/2+20,(BS*h+H)/2-40,-10); lab("h "+f1(h),X0-KL/2-70,(BS*h+H)/2+30,-10,"#1d2327");
+  stD();
+  ogr();
+  tgt=null;
+  var INV={h:["19,0","22,5","10","2 dolje po 28, 8 u kraku po 22,5"],b:["20,7","22,5","9","1 dolje 28, 8 u kraku po 22,5"],g:["19,0","25,0","11","1 dolje 28, 3 zavojna, 7 u kraku po 25,0"]}[k];
+  document.getElementById("v1mj").innerHTML="<tr class=sub><td colspan=2>"+CFG.kratko.krak[k]+"</td></tr><tr><td>Visina stube</td><td>"+INV[0]+" cm</td></tr><tr><td>Dubina gazišta</td><td>"+INV[1]+" cm</td></tr><tr><td>Broj gazišta</td><td>"+INV[2]+"</td></tr><tr class=sub><td colspan=2>"+INV[3]+"</td></tr><tr class=sub><td colspan=2>Stube prema gornjoj razini D: visina 17,8 cm, gazište 27 cm, 5 gazišta.</td></tr>";
+  natpis();
+}
+function natpis(){ var l=document.getElementById("v1lbl"); if(l) l.textContent=CFG.kratko.krak[CUR]+" · "+CFG.kratko.ks[KS]+" · "+(OG==="0"?"bez ograde":CFG.kratko.og[OG]+(RH==="1"?" · rukohvat":"")+(DDO==="1"?" · donji dio":""));
+  var t=document.querySelector("#v1bar [data-t=dd]"); if(t) t.hidden=OG==="0"; var r=document.querySelector("#v1bar [data-t=rh]"); if(r) r.hidden=OG==="0";
+  if(window.cjUpd) window.cjUpd(CUR,KS,OG,DDO,RH); }
+build(CUR);
+/* redak 55: kontrole unutar 3D prikaza; svaka promjena odmah */
+var VW="3d", sbar=document.getElementById("v1bar"), pop=document.getElementById("v1pop"), OPEN=null;
+function fit(){ var o=CFG.okvir, c=new THREE.Vector3((o.x0+o.x1)/200,(o.z0+o.z1)/200,(o.y0+o.y1)/200),
+  r=Math.sqrt(Math.pow(o.x1-o.x0,2)+Math.pow(o.z1-o.z0,2)+Math.pow(o.y1-o.y0,2))/200,
+  v=cam.fov*Math.PI/180, hf=2*Math.atan(Math.tan(v/2)*cam.aspect), d=r/Math.sin(Math.min(v,hf)/2)*CFG.zrak,
+  dir=new THREE.Vector3().fromArray(CFG.pogled[VW]).normalize();
+  ctl.target.copy(c); cam.position.copy(c.clone().add(dir.multiplyScalar(d))); ctl.update(); }
+function view(k){ VW=k; fit(); }
+function isOn(m,k){ return m==="krak"?CUR===k:m==="ks"?KS===k:m==="og"?OG===k:m==="pogled"?VW===k:!!SHOW[k]; }
+function pokazi(k){ SHOW[k]=!SHOW[k]; (k==="ploca"?slab:k==="strop"?STROP:k==="pm"?PM1:LBL).forEach(function(o){ o.visible=SHOW[k]; }); }
+function puni(m){ var t={krak:"Varijanta",ks:"Konstrukcija",og:"Ograda",pogled:"Pogled",prikazi:"Prikaži ili sakrij"}[m];
+  pop.innerHTML="<p>"+t+"</p>"; CFG.meni[m].forEach(function(q){ var b=document.createElement("button"); b.type="button"; b.textContent=q[1]; b.setAttribute("aria-pressed",isOn(m,q[0])?"true":"false");
+    b.addEventListener("click",function(){ if(m==="krak") build(q[0]); else if(m==="ks"){ KS=q[0]; build(CUR); } else if(m==="og"){ OG=q[0]; build(CUR); } else if(m==="pogled") view(q[0]); else pokazi(q[0]);
+      if(m==="prikazi") puni(m); else zatvori(); }); pop.appendChild(b); });
+  pop.style.bottom=(sbar.offsetHeight+16)+"px"; pop.hidden=false; }
+function zatvori(){ OPEN=null; pop.hidden=true; Array.prototype.forEach.call(sbar.querySelectorAll("[data-m]"),function(x){ x.setAttribute("aria-expanded","false"); }); }
+Array.prototype.forEach.call(sbar.querySelectorAll("button"),function(b){ b.addEventListener("click",function(){
+  if(b.dataset.t==="rh"){ RH=RH==="1"?"0":"1"; b.setAttribute("aria-pressed",RH==="1"?"true":"false"); zatvori(); build(CUR); return; }
+  if(b.dataset.t==="dd"){ DDO=DDO==="1"?"0":"1"; b.setAttribute("aria-pressed",DDO==="1"?"true":"false"); zatvori(); natpis(); return; }
+  var m=b.dataset.m; if(OPEN===m){ zatvori(); return; } zatvori(); OPEN=m; b.setAttribute("aria-expanded","true"); puni(m); }); });
+renderer.domElement.addEventListener("pointerdown",function(){ if(OPEN) zatvori(); });
+/* cijeli zaslon (uzor Komadar 3D): Fullscreen API gdje postoji, inače 3D preko cijelog prozora (iPhone, okvir artefakta) */
+(function(){ var st=box, b=document.getElementById("v1fs");
+  var fsEl=function(){ return document.fullscreenElement||document.webkitFullscreenElement; };
+  function set(on){ st.classList.toggle("full",on); document.body.classList.toggle("fsl",on&&!fsEl()); b.setAttribute("aria-pressed",on?"true":"false"); b.textContent=on?"✕":"⛶";
+    b.setAttribute("aria-label",on?"Izađi iz cijelog zaslona":"Prikaži 3D preko cijelog zaslona"); setTimeout(size,60); }
+  function ulaz(){ set(true); var f=st.requestFullscreen||st.webkitRequestFullscreen; if(f){ try{ var pr=f.call(st); if(pr&&pr.catch) pr.catch(function(){}); }catch(e){} } }
+  function izlaz(){ if(fsEl()){ try{ (document.exitFullscreen||document.webkitExitFullscreen).call(document); }catch(e){} } set(false); }
+  var auto=false; b.addEventListener("click",function(){ auto=false; st.classList.contains("full")?izlaz():ulaz(); });
+  ["fullscreenchange","webkitfullscreenchange"].forEach(function(ev){ document.addEventListener(ev,function(){ if(!fsEl()&&st.classList.contains("full")&&!document.body.classList.contains("fsl")) set(false); setTimeout(size,60); }); });
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"){ if(document.getElementById("v1dlg").classList.contains("on")) document.getElementById("v1dlg").classList.remove("on"); else if(st.classList.contains("full")) izlaz(); } });
+  var MQ=matchMedia("(orientation: landscape) and (pointer: coarse) and (max-height: 520px)");
+  function okret(){ if(!CFG.autoFull) return; var pol=MQ.matches, on=st.classList.contains("full");
+    if(pol&&!on){ auto=true; set(true); document.body.classList.add("fsl"); } else if(!pol&&on&&auto){ auto=false; izlaz(); } }
+  (MQ.addEventListener?MQ.addEventListener("change",okret):MQ.addListener(okret)); okret(); })();
+(function(){ var d=document.getElementById("v1dlg"); document.getElementById("v1help").addEventListener("click",function(){ d.classList.add("on"); });
+  document.getElementById("v1dok").addEventListener("click",function(){ d.classList.remove("on"); }); d.addEventListener("click",function(e){ if(e.target===d) d.classList.remove("on"); }); })();
+function size(){ var w=box.clientWidth, hh=box.clientHeight; if(!w||!hh) return; renderer.setSize(w,hh,false); cam.aspect=w/hh; cam.updateProjectionMatrix(); fit(); if(OPEN) pop.style.bottom=(sbar.offsetHeight+16)+"px"; }
+size(); window.addEventListener("resize",size);
+(function loop(){ requestAnimationFrame(loop); ctl.update(); renderer.render(scene,cam); })();
+})();
+</script>
+
+</body></html>
